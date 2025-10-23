@@ -14,8 +14,9 @@ public class Conversion {
             String[] comando = {COMANDO, imagen.getRutaEntrada(), imagen.getRutaSalida()};
             Process proceso = Runtime.getRuntime().exec(comando);
 
+            // Lee posibles mensajes de error generados por el proceso
             try (BufferedReader lectorErrores = new BufferedReader(
-                    new InputStreamReader(proceso.getErrorStream()))) {
+            new InputStreamReader(proceso.getErrorStream()))) {
                 lectorErrores.lines().forEach(System.err::println);
             }
 
