@@ -26,6 +26,7 @@ public class Conversion {
 
         } catch (Exception e) {
             System.err.println(ERROR);
+            e.printStackTrace();
         }
     }
 }
